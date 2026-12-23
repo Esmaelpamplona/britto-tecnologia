@@ -1,0 +1,571 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Britto Tecnologia. Internet, conectividade e infraestrutura de redes em Dom Pedrito e região.">
+  <title>Britto Tecnologia | Conectividade e Infraestrutura</title>
+
+  <style>
+    :root {
+      --black: #080808;
+      --dark: #111111;
+      --graphite: #1b1b1b;
+      --gray: #888888;
+      --light-gray: #c7c7c7;
+      --white: #ffffff;
+      --border: #303030;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--black);
+      color: var(--white);
+      line-height: 1.7;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    /* CABEÇALHO */
+
+    header {
+      background: rgba(8, 8, 8, 0.97);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    nav {
+      min-height: 82px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .logo {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 2px;
+      line-height: 1.2;
+    }
+
+    .logo span {
+      color: var(--light-gray);
+    }
+
+    .menu {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .menu a {
+      color: var(--light-gray);
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .menu a:hover {
+      color: var(--white);
+    }
+
+    /* BOTÕES */
+
+    .button {
+      display: inline-block;
+      background: var(--white);
+      color: var(--black);
+      padding: 13px 24px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-weight: 700;
+      transition: 0.3s;
+    }
+
+    .button:hover {
+      background: #d5d5d5;
+      transform: translateY(-2px);
+    }
+
+    /* INÍCIO */
+
+    .hero {
+      min-height: 590px;
+      display: flex;
+      align-items: center;
+      background:
+        radial-gradient(circle at 80% 25%, #ffffff12, transparent 38%),
+        linear-gradient(120deg, #080808, #1a1a1a);
+    }
+
+    .hero-content {
+      padding: 100px 0;
+    }
+
+    .eyebrow {
+      color: var(--light-gray);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      max-width: 850px;
+      font-size: clamp(40px, 6vw, 70px);
+      line-height: 1.12;
+      font-weight: 800;
+    }
+
+    .hero h1 span {
+      color: var(--gray);
+    }
+
+    .hero p {
+      max-width: 620px;
+      color: var(--light-gray);
+      font-size: 18px;
+      margin: 25px 0 35px;
+    }
+
+    /* SEÇÕES */
+
+    section {
+      padding: 85px 0;
+    }
+
+    .section-tag {
+      color: var(--gray);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 4vw, 38px);
+      line-height: 1.2;
+      margin-bottom: 18px;
+    }
+
+    .section-description {
+      color: var(--light-gray);
+      max-width: 760px;
+      margin-bottom: 35px;
+    }
+
+    .line {
+      width: 55px;
+      height: 3px;
+      background: var(--white);
+      margin: 20px 0 28px;
+    }
+
+    /* EMPRESA */
+
+    .about {
+      background: var(--graphite);
+    }
+
+    .about-text {
+      max-width: 900px;
+      color: var(--light-gray);
+      font-size: 17px;
+    }
+
+    /* CARDS */
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+      margin-top: 38px;
+    }
+
+    .card {
+      background: #151515;
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 30px;
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      border-color: #999999;
+      transform: translateY(-5px);
+    }
+
+    .card-number {
+      color: var(--gray);
+      font-size: 12px;
+      letter-spacing: 2px;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      font-size: 20px;
+      margin-bottom: 14px;
+    }
+
+    .card p {
+      color: var(--light-gray);
+      font-size: 15px;
+    }
+
+    /* SERVIÇOS */
+
+    .services {
+      background: var(--black);
+    }
+
+    /* MISSÃO, VISÃO E VALORES */
+
+    .principles {
+      background: var(--graphite);
+    }
+
+    /* CONTATO */
+
+    .contact {
+      background: #202020;
+      text-align: center;
+    }
+
+    .contact h2 {
+      font-size: clamp(30px, 5vw, 42px);
+    }
+
+    .contact p {
+      max-width: 650px;
+      color: var(--light-gray);
+      margin: 20px auto 30px;
+    }
+
+    .location {
+      font-size: 13px;
+      color: var(--gray);
+      margin-top: 25px;
+    }
+
+    /* RODAPÉ */
+
+    footer {
+      background: #050505;
+      border-top: 1px solid var(--border);
+      padding: 35px 15px;
+      text-align: center;
+    }
+
+    footer p {
+      color: var(--gray);
+      font-size: 13px;
+      margin: 4px 0;
+    }
+
+    /* RESPONSIVIDADE */
+
+    @media (max-width: 750px) {
+      nav {
+        min-height: 75px;
+        flex-wrap: wrap;
+        padding: 15px 0;
+      }
+
+      .logo {
+        font-size: 17px;
+      }
+
+      .menu {
+        display: none;
+      }
+
+      .hero {
+        min-height: 480px;
+      }
+
+      .hero-content {
+        padding: 75px 0;
+      }
+
+      .hero p {
+        font-size: 16px;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .card {
+        padding: 25px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      nav .button {
+        padding: 10px 14px;
+        font-size: 12px;
+      }
+
+      .logo {
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- CABEÇALHO -->
+
+  <header>
+    <div class="container">
+      <nav>
+        <a href="#inicio" class="logo">
+          BRITTO <span>TECNOLOGIA</span>
+        </a>
+
+        <div class="menu">
+          <a href="#inicio">Início</a>
+          <a href="#empresa">Empresa</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#contato">Contato</a>
+        </div>
+
+        <a class="button"
+           href="https://wa.me/5553999936529"
+           target="_blank"
+           rel="noopener">
+          Fale conosco
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- APRESENTAÇÃO -->
+
+    <section class="hero" id="inicio">
+      <div class="container hero-content">
+
+        <div class="eyebrow">
+          Tecnologia • Conectividade • Infraestrutura
+        </div>
+
+        <h1>
+          Tecnologia que conecta.
+          <span>Soluções que aproximam.</span>
+        </h1>
+
+        <p>
+          Conectividade e infraestrutura para pessoas,
+          empresas e ambientes que precisam estar sempre conectados.
+        </p>
+
+        <a class="button"
+           href="https://wa.me/5553999936529"
+           target="_blank"
+           rel="noopener">
+          Solicitar atendimento
+        </a>
+
+      </div>
+    </section>
+
+    <!-- SOBRE A EMPRESA -->
+
+    <section class="about" id="empresa">
+      <div class="container">
+
+        <div class="section-tag">Quem somos</div>
+
+        <h2 class="section-title">
+          Sobre a Britto Tecnologia
+        </h2>
+
+        <div class="line"></div>
+
+        <p class="about-text">
+          A Britto Tecnologia atua no segmento de conectividade,
+          instalações de internet e infraestrutura de redes.
+          Nosso trabalho é voltado à entrega de soluções práticas,
+          com responsabilidade, organização e qualidade na execução
+          dos serviços.
+        </p>
+
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+
+    <section class="services" id="servicos">
+      <div class="container">
+
+        <div class="section-tag">O que fazemos</div>
+
+        <h2 class="section-title">
+          Nossas soluções
+        </h2>
+
+        <p class="section-description">
+          Tecnologia e infraestrutura para manter pessoas,
+          equipamentos e empresas conectados.
+        </p>
+
+        <div class="cards">
+
+          <article class="card">
+            <div class="card-number">01 / INTERNET</div>
+            <h3>Instalação de internet</h3>
+            <p>
+              Serviços de instalação e conexão de internet,
+              buscando oferecer qualidade e estabilidade
+              para cada ambiente.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-number">02 / INFRAESTRUTURA</div>
+            <h3>Infraestrutura de redes</h3>
+            <p>
+              Implantação e organização de estruturas
+              para redes, cabeamento e conectividade.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-number">03 / CONECTIVIDADE</div>
+            <h3>Soluções em conectividade</h3>
+            <p>
+              Soluções para conectar equipamentos,
+              ambientes e empresas com eficiência.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- PRINCÍPIOS -->
+
+    <section class="principles">
+      <div class="container">
+
+        <div class="section-tag">Nossa essência</div>
+
+        <h2 class="section-title">
+          Princípios que nos orientam
+        </h2>
+
+        <p class="section-description">
+          Compromissos que orientam nosso trabalho e nosso
+          relacionamento com os clientes.
+        </p>
+
+        <div class="cards">
+
+          <article class="card">
+            <h3>Missão</h3>
+            <p>
+              Oferecer soluções confiáveis, buscando proteger
+              nossos clientes de prejuízos e problemas relacionados
+              à conectividade.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Visão</h3>
+            <p>
+              Crescer continuamente, aprimorando nossos serviços
+              e fortalecendo nossa presença no mercado de tecnologia.
+            </p>
+          </article>
+
+          <article class="card">
+            <h3>Valores</h3>
+            <p>
+              Comprometimento, responsabilidade, respeito,
+              qualidade e dedicação em cada trabalho realizado.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+
+    <section class="contact" id="contato">
+      <div class="container">
+
+        <div class="section-tag">Fale com nossa equipe</div>
+
+        <h2>
+          Vamos conectar seu projeto?
+        </h2>
+
+        <p>
+          Precisa de uma solução em internet ou infraestrutura
+          de redes? Entre em contato com a Britto Tecnologia.
+          Nossa equipe está pronta para conversar.
+        </p>
+
+        <a class="button"
+           href="https://wa.me/5553999936529"
+           target="_blank"
+           rel="noopener">
+          Conversar pelo WhatsApp
+        </a>
+
+        <div class="location">
+          Dom Pedrito • Rio Grande do Sul
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+
+  <footer>
+    <p>
+      © 2026 Britto Tecnologia. Todos os direitos reservados.
+    </p>
+
+    <p>
+      Dom Pedrito - Rio Grande do Sul
+    </p>
+  </footer>
+
+</body>
+</html>
