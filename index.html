@@ -4,18 +4,39 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#080808">
-  <meta name="description" content="Britto Tecnologia. Internet, conectividade e infraestrutura de redes em Dom Pedrito e região.">
+  <meta name="description" content="Britto Tecnologia — Internet, conectividade e infraestrutura de redes em Dom Pedrito e região. Soluções profissionais com qualidade e confiança.">
+  <meta name="keywords" content="internet, infraestrutura de redes, conectividade, Dom Pedrito, instalação de internet, redes, cabeamento">
+  <meta name="author" content="Britto Tecnologia">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Britto Tecnologia | Conectividade e Infraestrutura">
+  <meta property="og:description" content="Tecnologia que conecta. Soluções que aproximam. Internet e infraestrutura de redes em Dom Pedrito e região.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://esmaelpamplona.github.io/britto-tecnologia/">
+  <meta property="og:locale" content="pt_BR">
+
   <title>Britto Tecnologia | Conectividade e Infraestrutura</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23080808'/><text y='70' x='50' text-anchor='middle' font-size='55' font-weight='800' fill='%23ffffff' font-family='Arial'>B</text></svg>">
+
+  <!-- Google Fonts - Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
       --black: #080808;
-      --dark: #111111;
-      --graphite: #1b1b1b;
-      --gray: #888888;
-      --light-gray: #c7c7c7;
+      --dark: #0f0f0f;
+      --graphite: #161616;
+      --card: #1a1a1a;
+      --border: #2a2a2a;
+      --gray: #8a8a8a;
+      --light-gray: #c5c5c5;
       --white: #ffffff;
-      --border: #303030;
+      --accent: #ffffff;
     }
 
     * {
@@ -29,10 +50,11 @@
     }
 
     body {
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background: var(--black);
       color: var(--white);
-      line-height: 1.7;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
     a {
@@ -41,136 +63,149 @@
     }
 
     .container {
-      width: 90%;
-      max-width: 1180px;
+      width: min(90%, 1140px);
       margin: 0 auto;
     }
 
-    /* CABEÇALHO */
-
+    /* ========== HEADER ========== */
     header {
-      background: rgba(8, 8, 8, 0.97);
-      border-bottom: 1px solid var(--border);
       position: sticky;
       top: 0;
-      z-index: 100;
+      z-index: 1000;
+      background: rgba(8, 8, 8, 0.85);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
     }
 
     nav {
-      min-height: 82px;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      gap: 20px;
+      justify-content: space-between;
+      height: 76px;
+      gap: 24px;
     }
 
     .logo {
-      font-size: 21px;
+      font-size: 1.15rem;
       font-weight: 800;
-      letter-spacing: 2px;
-      line-height: 1.2;
+      letter-spacing: 1.5px;
     }
 
     .logo span {
       color: var(--light-gray);
+      font-weight: 500;
     }
 
     .menu {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 32px;
     }
 
     .menu a {
+      font-size: 0.9rem;
+      font-weight: 500;
       color: var(--light-gray);
-      font-size: 14px;
-      transition: 0.3s;
+      transition: color 0.25s;
     }
 
     .menu a:hover {
       color: var(--white);
     }
 
-    /* BOTÃO HAMBURGER */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--white);
+      color: var(--black);
+      padding: 12px 22px;
+      border-radius: 6px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: all 0.25s;
+    }
 
+    .btn:hover {
+      background: #e8e8e8;
+      transform: translateY(-1px);
+    }
+
+    /* Hamburger */
     .menu-toggle {
       display: none;
       background: none;
       border: none;
       cursor: pointer;
       padding: 8px;
-      z-index: 110;
+      z-index: 1100;
     }
 
     .menu-toggle span {
       display: block;
-      width: 24px;
+      width: 22px;
       height: 2px;
       background: var(--white);
-      margin: 6px 0;
-      transition: 0.3s;
+      margin: 5px 0;
       border-radius: 2px;
+      transition: 0.3s;
     }
 
     .menu-toggle.active span:nth-child(1) {
-      transform: translateY(8px) rotate(45deg);
+      transform: translateY(7px) rotate(45deg);
     }
-
     .menu-toggle.active span:nth-child(2) {
       opacity: 0;
     }
-
     .menu-toggle.active span:nth-child(3) {
-      transform: translateY(-8px) rotate(-45deg);
+      transform: translateY(-7px) rotate(-45deg);
     }
 
-    /* BOTÕES */
-
-    .button {
-      display: inline-block;
-      background: var(--white);
-      color: var(--black);
-      padding: 13px 24px;
-      border-radius: 4px;
-      font-size: 14px;
-      font-weight: 700;
-      transition: 0.3s;
-    }
-
-    .button:hover {
-      background: #d5d5d5;
-      transform: translateY(-2px);
-    }
-
-    /* INÍCIO */
-
+    /* ========== HERO ========== */
     .hero {
-      min-height: 590px;
+      min-height: 88vh;
       display: flex;
       align-items: center;
+      position: relative;
+      overflow: hidden;
       background:
-        radial-gradient(circle at 80% 25%, #ffffff12, transparent 38%),
-        linear-gradient(120deg, #080808, #1a1a1a);
+        radial-gradient(ellipse 80% 50% at 70% 20%, rgba(255,255,255,0.04), transparent),
+        linear-gradient(160deg, #080808 0%, #111111 100%);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px);
+      background-size: 32px 32px;
+      mask-image: radial-gradient(ellipse 70% 60% at 50% 40%, black, transparent);
+      pointer-events: none;
     }
 
     .hero-content {
-      padding: 100px 0;
+      position: relative;
+      padding: 100px 0 80px;
+      max-width: 780px;
     }
 
     .eyebrow {
-      color: var(--light-gray);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 4px;
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 3px;
       text-transform: uppercase;
-      margin-bottom: 22px;
+      color: var(--gray);
+      margin-bottom: 24px;
     }
 
     .hero h1 {
-      max-width: 850px;
-      font-size: clamp(40px, 6vw, 70px);
-      line-height: 1.12;
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
       font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
     }
 
     .hero h1 span {
@@ -178,160 +213,155 @@
     }
 
     .hero p {
-      max-width: 620px;
+      font-size: 1.15rem;
       color: var(--light-gray);
-      font-size: 18px;
-      margin: 25px 0 35px;
+      max-width: 540px;
+      margin-bottom: 36px;
+      line-height: 1.7;
     }
 
-    /* SEÇÕES */
-
+    /* ========== SECTIONS ========== */
     section {
-      padding: 85px 0;
+      padding: 100px 0;
     }
 
     .section-tag {
-      color: var(--gray);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 3px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 2.5px;
       text-transform: uppercase;
+      color: var(--gray);
       margin-bottom: 12px;
     }
 
     .section-title {
-      font-size: clamp(28px, 4vw, 38px);
-      line-height: 1.2;
-      margin-bottom: 18px;
+      font-size: clamp(1.8rem, 3.5vw, 2.4rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
     }
 
-    .section-description {
+    .section-desc {
       color: var(--light-gray);
-      max-width: 760px;
-      margin-bottom: 35px;
+      max-width: 580px;
+      margin-bottom: 48px;
+      font-size: 1.05rem;
     }
 
     .line {
-      width: 55px;
+      width: 48px;
       height: 3px;
       background: var(--white);
       margin: 20px 0 28px;
+      border-radius: 2px;
     }
 
-    /* EMPRESA */
-
+    /* ========== ABOUT ========== */
     .about {
       background: var(--graphite);
     }
 
     .about-text {
-      max-width: 900px;
+      max-width: 720px;
       color: var(--light-gray);
-      font-size: 17px;
+      font-size: 1.1rem;
+      line-height: 1.8;
     }
 
-    /* CARDS */
-
+    /* ========== CARDS ========== */
     .cards {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-      margin-top: 38px;
+      gap: 24px;
     }
 
     .card {
-      background: #151515;
+      background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 7px;
-      padding: 30px;
-      transition: 0.3s;
+      border-radius: 12px;
+      padding: 32px 28px;
+      transition: all 0.3s ease;
     }
 
     .card:hover {
-      border-color: #999999;
-      transform: translateY(-5px);
+      border-color: #444;
+      transform: translateY(-6px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.35);
     }
 
     .card-number {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 1.5px;
       color: var(--gray);
-      font-size: 12px;
-      letter-spacing: 2px;
       margin-bottom: 18px;
     }
 
     .card h3 {
-      font-size: 20px;
-      margin-bottom: 14px;
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 12px;
     }
 
     .card p {
       color: var(--light-gray);
-      font-size: 15px;
+      font-size: 0.95rem;
+      line-height: 1.65;
     }
 
-    /* SERVIÇOS */
-
-    .services {
-      background: var(--black);
-    }
-
-    /* MISSÃO, VISÃO E VALORES */
-
+    /* ========== PRINCIPLES ========== */
     .principles {
       background: var(--graphite);
     }
 
-    /* CONTATO */
-
+    /* ========== CONTACT ========== */
     .contact {
-      background: #202020;
+      background: #1c1c1c;
       text-align: center;
     }
 
     .contact h2 {
-      font-size: clamp(30px, 5vw, 42px);
+      font-size: clamp(1.9rem, 4vw, 2.6rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
     }
 
     .contact p {
-      max-width: 650px;
+      max-width: 520px;
+      margin: 0 auto 32px;
       color: var(--light-gray);
-      margin: 20px auto 30px;
+      font-size: 1.05rem;
     }
 
     .location {
-      font-size: 13px;
+      margin-top: 28px;
+      font-size: 0.85rem;
       color: var(--gray);
-      margin-top: 25px;
     }
 
-    /* RODAPÉ */
-
+    /* ========== FOOTER ========== */
     footer {
       background: #050505;
       border-top: 1px solid var(--border);
-      padding: 35px 15px;
+      padding: 36px 0;
       text-align: center;
     }
 
     footer p {
       color: var(--gray);
-      font-size: 13px;
+      font-size: 0.85rem;
       margin: 4px 0;
     }
 
-    /* RESPONSIVIDADE */
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 860px) {
+      .cards {
+        grid-template-columns: 1fr;
+      }
+    }
 
     @media (max-width: 750px) {
-      nav {
-        min-height: 75px;
-        flex-wrap: wrap;
-        padding: 15px 0;
-      }
-
-      .logo {
-        font-size: 17px;
-      }
-
       .menu-toggle {
         display: block;
       }
@@ -339,13 +369,14 @@
       .menu {
         display: none;
         position: absolute;
-        top: 100%;
+        top: 76px;
         left: 0;
         width: 100%;
-        background: rgba(8, 8, 8, 0.98);
-        border-bottom: 1px solid var(--border);
+        background: rgba(8, 8, 8, 0.97);
+        backdrop-filter: blur(16px);
         flex-direction: column;
-        padding: 20px 0;
+        padding: 12px 0 20px;
+        border-bottom: 1px solid var(--border);
         gap: 0;
       }
 
@@ -356,7 +387,7 @@
       .menu a {
         width: 100%;
         padding: 16px 5%;
-        font-size: 16px;
+        font-size: 1rem;
         border-bottom: 1px solid var(--border);
       }
 
@@ -364,59 +395,48 @@
         border-bottom: none;
       }
 
-      .menu a:hover {
-        background: #151515;
-        color: var(--white);
-      }
-
       .hero {
-        min-height: 480px;
+        min-height: 78vh;
       }
 
       .hero-content {
-        padding: 75px 0;
-      }
-
-      .hero p {
-        font-size: 16px;
+        padding: 80px 0 60px;
       }
 
       section {
-        padding: 65px 0;
-      }
-
-      .cards {
-        grid-template-columns: 1fr;
-      }
-
-      .card {
-        padding: 25px;
+        padding: 70px 0;
       }
     }
 
-    @media (max-width: 380px) {
-      nav .button {
-        padding: 10px 14px;
-        font-size: 12px;
+    @media (max-width: 400px) {
+      .logo {
+        font-size: 1rem;
       }
 
-      .logo {
-        font-size: 15px;
+      .btn {
+        padding: 10px 16px;
+        font-size: 0.8rem;
+      }
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .card:hover {
+        transform: none;
       }
     }
   </style>
 </head>
-
 <body>
 
-  <!-- CABEÇALHO -->
-
+  <!-- HEADER -->
   <header>
     <div class="container">
       <nav>
-        <a href="#inicio" class="logo">
-          BRITTO <span>TECNOLOGIA</span>
-        </a>
+        <a href="#inicio" class="logo">BRITTO <span>TECNOLOGIA</span></a>
 
         <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">
           <span></span>
@@ -431,10 +451,7 @@
           <a href="#contato">Contato</a>
         </div>
 
-        <a class="button"
-           href="https://wa.me/5553999936529"
-           target="_blank"
-           rel="noopener">
+        <a class="btn" href="https://wa.me/5553999936529" target="_blank" rel="noopener">
           Fale conosco
         </a>
       </nav>
@@ -442,85 +459,50 @@
   </header>
 
   <main>
-
-    <!-- APRESENTAÇÃO -->
-
+    <!-- HERO -->
     <section class="hero" id="inicio">
       <div class="container hero-content">
-
-        <div class="eyebrow">
-          Tecnologia • Conectividade • Infraestrutura
-        </div>
-
+        <div class="eyebrow">Tecnologia • Conectividade • Infraestrutura</div>
         <h1>
-          Tecnologia que conecta.
+          Tecnologia que conecta.<br>
           <span>Soluções que aproximam.</span>
         </h1>
-
         <p>
-          Conectividade e infraestrutura para pessoas,
-          empresas e ambientes que precisam estar sempre conectados.
+          Conectividade e infraestrutura para pessoas, empresas e ambientes que precisam estar sempre conectados.
         </p>
-
-        <a class="button"
-           href="https://wa.me/5553999936529"
-           target="_blank"
-           rel="noopener">
+        <a class="btn" href="https://wa.me/5553999936529" target="_blank" rel="noopener">
           Solicitar atendimento
         </a>
-
       </div>
     </section>
 
-    <!-- SOBRE A EMPRESA -->
-
+    <!-- ABOUT -->
     <section class="about" id="empresa">
       <div class="container">
-
         <div class="section-tag">Quem somos</div>
-
-        <h2 class="section-title">
-          Sobre a Britto Tecnologia
-        </h2>
-
+        <h2 class="section-title">Sobre a Britto Tecnologia</h2>
         <div class="line"></div>
-
         <p class="about-text">
-          A Britto Tecnologia atua no segmento de conectividade,
-          instalações de internet e infraestrutura de redes.
-          Nosso trabalho é voltado à entrega de soluções práticas,
-          com responsabilidade, organização e qualidade na execução
-          dos serviços.
+          A Britto Tecnologia atua no segmento de conectividade, instalações de internet e infraestrutura de redes. Nosso trabalho é voltado à entrega de soluções práticas, com responsabilidade, organização e qualidade na execução dos serviços.
         </p>
-
       </div>
     </section>
 
-    <!-- SERVIÇOS -->
-
+    <!-- SERVICES -->
     <section class="services" id="servicos">
       <div class="container">
-
         <div class="section-tag">O que fazemos</div>
-
-        <h2 class="section-title">
-          Nossas soluções
-        </h2>
-
-        <p class="section-description">
-          Tecnologia e infraestrutura para manter pessoas,
-          equipamentos e empresas conectados.
+        <h2 class="section-title">Nossas soluções</h2>
+        <p class="section-desc">
+          Tecnologia e infraestrutura para manter pessoas, equipamentos e empresas conectados.
         </p>
 
         <div class="cards">
-
           <article class="card">
             <div class="card-number">01 / INTERNET</div>
             <h3>Instalação de internet</h3>
             <p>
-              Serviços de instalação e conexão de internet,
-              buscando oferecer qualidade e estabilidade
-              para cada ambiente.
+              Serviços de instalação e conexão de internet, buscando oferecer qualidade e estabilidade para cada ambiente.
             </p>
           </article>
 
@@ -528,8 +510,7 @@
             <div class="card-number">02 / INFRAESTRUTURA</div>
             <h3>Infraestrutura de redes</h3>
             <p>
-              Implantação e organização de estruturas
-              para redes, cabeamento e conectividade.
+              Implantação e organização de estruturas para redes, cabeamento e conectividade.
             </p>
           </article>
 
@@ -537,140 +518,99 @@
             <div class="card-number">03 / CONECTIVIDADE</div>
             <h3>Soluções em conectividade</h3>
             <p>
-              Soluções para conectar equipamentos,
-              ambientes e empresas com eficiência.
+              Soluções para conectar equipamentos, ambientes e empresas com eficiência.
             </p>
           </article>
-
         </div>
       </div>
     </section>
 
-    <!-- PRINCÍPIOS -->
-
+    <!-- PRINCIPLES -->
     <section class="principles">
       <div class="container">
-
         <div class="section-tag">Nossa essência</div>
-
-        <h2 class="section-title">
-          Princípios que nos orientam
-        </h2>
-
-        <p class="section-description">
-          Compromissos que orientam nosso trabalho e nosso
-          relacionamento com os clientes.
+        <h2 class="section-title">Princípios que nos orientam</h2>
+        <p class="section-desc">
+          Compromissos que orientam nosso trabalho e nosso relacionamento com os clientes.
         </p>
 
         <div class="cards">
-
           <article class="card">
             <h3>Missão</h3>
             <p>
-              Oferecer soluções confiáveis, buscando proteger
-              nossos clientes de prejuízos e problemas relacionados
-              à conectividade.
+              Oferecer soluções confiáveis, buscando proteger nossos clientes de prejuízos e problemas relacionados à conectividade.
             </p>
           </article>
 
           <article class="card">
             <h3>Visão</h3>
             <p>
-              Crescer continuamente, aprimorando nossos serviços
-              e fortalecendo nossa presença no mercado de tecnologia.
+              Crescer continuamente, aprimorando nossos serviços e fortalecendo nossa presença no mercado de tecnologia.
             </p>
           </article>
 
           <article class="card">
             <h3>Valores</h3>
             <p>
-              Comprometimento, responsabilidade, respeito,
-              qualidade e dedicação em cada trabalho realizado.
+              Comprometimento, responsabilidade, respeito, qualidade e dedicação em cada trabalho realizado.
             </p>
           </article>
-
         </div>
       </div>
     </section>
 
-    <!-- CONTATO -->
-
+    <!-- CONTACT -->
     <section class="contact" id="contato">
       <div class="container">
-
         <div class="section-tag">Fale com nossa equipe</div>
-
-        <h2>
-          Vamos conectar seu projeto?
-        </h2>
-
+        <h2>Vamos conectar seu projeto?</h2>
         <p>
-          Precisa de uma solução em internet ou infraestrutura
-          de redes? Entre em contato com a Britto Tecnologia.
-          Nossa equipe está pronta para conversar.
+          Precisa de uma solução em internet ou infraestrutura de redes? Entre em contato com a Britto Tecnologia. Nossa equipe está pronta para conversar.
         </p>
-
-        <a class="button"
-           href="https://wa.me/5553999936529"
-           target="_blank"
-           rel="noopener">
+        <a class="btn" href="https://wa.me/5553999936529" target="_blank" rel="noopener">
           Conversar pelo WhatsApp
         </a>
-
-        <div class="location">
-          Dom Pedrito • Rio Grande do Sul
-        </div>
-
+        <div class="location">Dom Pedrito • Rio Grande do Sul</div>
       </div>
     </section>
-
   </main>
 
-  <!-- RODAPÉ -->
-
+  <!-- FOOTER -->
   <footer>
-    <p>
-      © 2026 Britto Tecnologia. Todos os direitos reservados.
-    </p>
-
-    <p>
-      Dom Pedrito - Rio Grande do Sul
-    </p>
+    <div class="container">
+      <p>© 2026 Britto Tecnologia. Todos os direitos reservados.</p>
+      <p>Dom Pedrito - Rio Grande do Sul</p>
+    </div>
   </footer>
 
   <script>
-    const menuToggle = document.querySelector('.menu-toggle');
+    const toggle = document.querySelector('.menu-toggle');
     const menu = document.getElementById('menu');
-    const menuLinks = menu.querySelectorAll('a');
+    const links = menu.querySelectorAll('a');
 
-    menuToggle.addEventListener('click', () => {
-      menu.classList.toggle('active');
-      menuToggle.classList.toggle('active');
-      const isExpanded = menu.classList.contains('active');
-      menuToggle.setAttribute('aria-expanded', isExpanded);
-      menuToggle.setAttribute('aria-label', isExpanded ? 'Fechar menu' : 'Abrir menu');
+    toggle.addEventListener('click', () => {
+      const isOpen = menu.classList.toggle('active');
+      toggle.classList.toggle('active');
+      toggle.setAttribute('aria-expanded', isOpen);
+      toggle.setAttribute('aria-label', isOpen ? 'Fechar menu' : 'Abrir menu');
     });
 
-    // Fecha o menu ao clicar em um link
-    menuLinks.forEach(link => {
+    links.forEach(link => {
       link.addEventListener('click', () => {
         menu.classList.remove('active');
-        menuToggle.classList.remove('active');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Abrir menu');
+        toggle.classList.remove('active');
+        toggle.setAttribute('aria-expanded', 'false');
+        toggle.setAttribute('aria-label', 'Abrir menu');
       });
     });
 
-    // Fecha o menu ao redimensionar para desktop
     window.addEventListener('resize', () => {
       if (window.innerWidth > 750) {
         menu.classList.remove('active');
-        menuToggle.classList.remove('active');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuToggle.setAttribute('aria-label', 'Abrir menu');
+        toggle.classList.remove('active');
+        toggle.setAttribute('aria-expanded', 'false');
       }
     });
   </script>
-
 </body>
 </html>
